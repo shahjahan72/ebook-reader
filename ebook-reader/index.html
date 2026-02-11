@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minimal PDF Reader</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Set worker source immediately
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <!-- Google Fonts for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;500;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="app-container" class="theme-light">
+    
+    <!-- Upload Screen (Initial State) -->
+    <div id="upload-screen">
+        <div class="upload-box">
+            <h1>Minimal Reader</h1>
+            <p>Select a PDF file to begin reading.</p>
+            <label for="file-upload" class="btn-primary">Open Book</label>
+            <input type="file" id="file-upload" accept="application/pdf" hidden>
+            <p class="subtext">Private. Offline. No distractions.</p>
+        </div>
+    </div>
+
+    <!-- Main Reader View (Hidden initially) -->
+    <div id="reader-view" class="hidden">
+        
+        <!-- Navigation Zones (Invisible touch targets) -->
+        <div id="nav-prev" class="nav-zone" title="Previous Page"></div>
+        <div id="nav-center" class="nav-zone" title="Toggle Controls"></div>
+        <div id="nav-next" class="nav-zone" title="Next Page"></div>
+
+        <!-- Content Area -->
+        <div id="canvas-wrapper">
+            <canvas id="pdf-render"></canvas>
+        </div>
+
+        <!-- Page Indicator / Footer -->
+        <div id="footer-bar">
+            <span id="page-num">Page 0 / 0</span>
+            <button id="toggle-settings-btn" class="icon-btn" aria-label="Settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Settings Panel (Hidden) -->
+        <div id="settings-panel" class="hidden">
+            <div class="panel-header">
+                <h3>Reading Settings</h3>
+                <button id="close-settings-btn" class="icon-btn">&times;</button>
+            </div>
+            
+            <div class="setting-group">
+                <label>Theme</label>
+                <div class="theme-options">
+                    <button class="theme-btn light active" data-theme="theme-light" title="Light Gray"></button>
+                    <button class="theme-btn sepia" data-theme="theme-sepia" title="Warm Sepia"></button>
+                    <button class="theme-btn dark" data-theme="theme-dark" title="Dark Paper"></button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Font Family (UI)</label>
+                <select id="font-family-select">
+                    <option value="'Literata', serif">Literata</option>
+                    <option value="'Merriweather', serif">Merriweather</option>
+                    <option value="serif">System Serif</option>
+                </select>
+                <small>Note: Affects UI only. PDF fonts are fixed.</small>
+            </div>
+
+            <div class="setting-group">
+                <label>Size / Zoom</label>
+                <input type="range" id="zoom-slider" min="0.5" max="3.0" step="0.1" value="1.0">
+            </div>
+
+            <div class="setting-group">
+                <label>Margins</label>
+                <input type="range" id="margin-slider" min="0" max="100" step="5" value="20">
+            </div>
+
+            <div class="setting-group">
+                <label>Contrast</label>
+                <input type="range" id="contrast-slider" min="50" max="150" step="5" value="100">
+            </div>
+
+            <div class="setting-group">
+                <label>Brightness</label>
+                <input type="range" id="brightness-slider" min="50" max="150" step="5" value="100">
+            </div>
+
+            <div class="setting-group" style="margin-top: 20px;">
+                <button id="change-file-btn" class="btn-secondary">Open Different Book</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

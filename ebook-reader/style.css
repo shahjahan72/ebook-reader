@@ -1,0 +1,291 @@
+:root {
+    /* Default Light Theme */
+    --bg-color: #f2f2f0;
+    --text-color: #222222;
+    --ui-bg: #e0e0e0;
+    --ui-border: #cccccc;
+    --accent-color: #444444;
+    --font-family: 'Literata', serif;
+    --page-margin: 20px;
+    --canvas-filter: none;
+    --brightness: 100%;
+    --contrast: 100%;
+}
+
+/* Sepia Theme */
+[data-theme="sepia"] {
+    --bg-color: #f4f1ea;
+    --text-color: #5f4b32;
+    --ui-bg: #e6e0d4;
+    --ui-border: #d3c4a9;
+    --accent-color: #8b6b4a;
+    --canvas-filter: sepia(0.3) contrast(0.95);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-color: #1e1e1e;
+    --text-color: #c0c0c0;
+    --ui-bg: #2d2d2d;
+    --ui-border: #444444;
+    --accent-color: #aaaaaa;
+    /* Invert PDF colors for dark mode to make white paper dark */
+    --canvas-filter: invert(0.9) hue-rotate(180deg) contrast(0.8);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Disable selection to feel like an app */
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* No scrolling on body */
+}
+
+/* Upload Screen */
+#upload-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.upload-box {
+    border: 2px dashed var(--ui-border);
+    padding: 40px;
+    border-radius: 8px;
+    background: var(--ui-bg);
+    max-width: 400px;
+    width: 100%;
+}
+
+.upload-box h1 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: var(--text-color);
+    color: var(--bg-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.subtext {
+    margin-top: 20px;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+/* Reader View */
+#reader-view {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#canvas-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Canvas itself might be larger, but we control via scale */
+    width: 100%;
+    padding: var(--page-margin);
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    /* Apply filters for themes */
+    filter: var(--canvas-filter) brightness(var(--brightness)) contrast(var(--contrast));
+    /* Important: preserve crisp edges */
+    image-rendering: -webkit-optimize-contrast; 
+}
+
+/* Navigation Zones */
+.nav-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%; /* 30% of screen width for navigation */
+    z-index: 10;
+    cursor: pointer;
+}
+
+#nav-prev {
+    left: 0;
+}
+
+#nav-center {
+    left: 30%;
+    width: 40%;
+    cursor: default; /* Or pointer if you want to indicate interactability */
+}
+
+#nav-next {
+    right: 0;
+}
+
+/* Footer / Page Indicator */
+#footer-bar {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ui-bg);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 20;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+
+/* Settings Panel */
+#settings-panel {
+    position: absolute;
+    bottom: 80px; /* Above footer */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    z-index: 30;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--ui-border);
+    padding-bottom: 10px;
+}
+
+.setting-group {
+    margin-bottom: 15px;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+/* Theme Buttons */
+.theme-options {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.theme-btn.active {
+    border-color: var(--accent-color);
+}
+
+.theme-btn.light { background: #f2f2f0; }
+.theme-btn.sepia { background: #f4f1ea; }
+.theme-btn.dark { background: #1e1e1e; }
+
+/* Sliders */
+input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    margin-top: -6px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: var(--ui-border);
+    border-radius: 2px;
+}
+
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--ui-border);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--ui-border);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+/* Utility */
+small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.7em;
+    opacity: 0.7;
+}
