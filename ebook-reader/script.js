@@ -37,7 +37,7 @@ const defaultSettings = {
     margin: 20,
     contrast: 100,
     brightness: 100,
-    fontFamily: "'Literata', serif"
+    fontFamily: "'Georgia', 'Times New Roman', serif"
 };
 
 // Load Settings from LocalStorage

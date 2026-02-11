@@ -11,8 +11,6 @@
         // Set worker source immediately
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     </script>
-    <!-- Google Fonts for UI -->
-    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;500;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -72,9 +70,9 @@
             <div class="setting-group">
                 <label>Font Family (UI)</label>
                 <select id="font-family-select">
-                    <option value="'Literata', serif">Literata</option>
-                    <option value="'Merriweather', serif">Merriweather</option>
-                    <option value="serif">System Serif</option>
+                    <option value="'Georgia', 'Times New Roman', serif">Georgia (Serif)</option>
+                    <option value="'Segoe UI', 'Helvetica Neue', sans-serif">Segoe UI (Sans)</option>
+                    <option value="'Courier New', Courier, monospace">Courier (Mono)</option>
                 </select>
                 <small>Note: Affects UI only. PDF fonts are fixed.</small>
             </div>
